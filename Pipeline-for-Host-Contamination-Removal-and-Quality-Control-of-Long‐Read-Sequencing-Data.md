@@ -1,5 +1,9 @@
+# Quality control for Illumina short reads
+
+kneaddata -i ${SampleID}_r1.fq -i ${SampleID}_r2.fq -o ${SampleID} --output-prefix ${SampleID} -v -db ./Genome/Giant_panda -db ./Sweet_bamboo -db ./Genome/Bamboo --reorder --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:60" -t 64 --processes 64 --max-memory 128000m --remove-intermediate-output
 
 
+# Quality control for ONT and HiFi long reads
 ## Giant panda genome
 minimap2 -t 64 -a -x map-hifi ./Genome/Giantpanda_genome.mmi ${SampleID}.hifi_reads.fastq > ${SampleID}.hifi_reads.sam
 
