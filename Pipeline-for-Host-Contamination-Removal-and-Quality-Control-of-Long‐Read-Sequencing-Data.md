@@ -15,7 +15,7 @@ samtools view -@ 60 -f 4 ${SampleID}.hifi_reads_sorted.bam > ${SampleID}.hifi_re
 samtools view -@ 60  ${SampleID}.hifi_reads_filtered.sam | awk '{OFS="\t"; print "@"$1"\n"$10"\n+\n"$11}' > ${SampleID}.hifi_reads_filtered.fastq
 
 
-##bamboo1
+## bamboo1
 minimap2 -t 64 -a -x map-hifi /public1/home/scb4940/Genome/mabamboo.mmi ${SampleID}.hifi_reads_filtered.fastq > ${SampleID}.hifi_reads.sam
 
 ### Convert SAM to BAM
