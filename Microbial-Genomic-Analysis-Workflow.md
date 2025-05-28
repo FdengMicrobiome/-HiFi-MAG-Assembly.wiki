@@ -5,6 +5,12 @@ phylophlan -i ./Genomes/ -d phylophlan -f ~/envs/phylophlan/lib/python3.9/site-p
 ### gene prediciton
 prokka $basename --outdir $id --prefix $id --species Streptococcus alactolyticus --cpus 64
 
+### Ribosomal RNA Prediction with Barrnap
+barrnap -q -k bac ${genome}.fasta
+
+### tRNA Annotation with tRNAscan-SE
+tRNAscan-SE -B -o ${genome}_tRNA_result.txt -m ${genome}_tRNA_statistic.txt ${genome}.fasta
+
 ### panGenome analysis
 roary -e --mafft -n -p 8 ./gff_files/*gff -f G1_Strep_result
 
