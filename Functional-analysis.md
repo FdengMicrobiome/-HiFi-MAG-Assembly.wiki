@@ -1,17 +1,14 @@
 ## Phylogenetic tree
 phylophlan -i ./Genomes/ -d phylophlan -f ~/envs/phylophlan/lib/python3.9/site-packages/phylophlan/phylophlan_configs/supermatrix_aa.cfg --genome_extension fa -o ./phlyolan_out --nproc 64
 
-## Gene prediction
-prodigal -m -p meta -i Cat_all_assembly.contigs.fasta -a Cat_all_assembly.contigs.protein.fa -d Cat_all_assembly.contigs.nucl.fa -f gff -o Cat_all_assembly.contigs.gff
-
-## Genomic compare analysis
+## Comparative Genomic Analysis
 ### gene prediciton
 prokka $basename --outdir $id --prefix $id --species Streptococcus alactolyticus --cpus 64
 
 ### panGenome analysis
 roary -e --mafft -n -p 8 ./gff_files/*gff -f G1_Strep_result
 
-## PcoA analysis using qiime2 
+## Principal Coordinate Analysis (PCoA) with QIIME 2
 
 biom convert -i presence_absence.table -o presence_absence.biom --table-type="OTU table" --to-json
 
